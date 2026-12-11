@@ -3,8 +3,15 @@ using TMPro;
 using UnityEditor;
 using UnityEngine;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.InputSpriteMap
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public static class EmojiOneFileUtility
     {
         private static bool hasCachedEmojiOneAsset;
@@ -25,7 +32,7 @@ namespace BrunoMikoski.InputSpriteMap
                 return cachedEmojiOneAsset;
             }
         }
-        
+
         public static bool HasEmojiOneAsset => EmojiOneAsset != null;
 
 
@@ -33,7 +40,7 @@ namespace BrunoMikoski.InputSpriteMap
         {
             if (EmojiOneAsset.fallbackSpriteAssets.Contains(spriteAsset))
                 return;
-            
+
             EmojiOneAsset.fallbackSpriteAssets.Add(spriteAsset);
             ObjectUtility.SetDirty(EmojiOneAsset);
         }

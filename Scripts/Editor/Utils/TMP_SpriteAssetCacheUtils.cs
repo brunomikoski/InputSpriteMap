@@ -5,6 +5,10 @@ using UnityEditor;
 using UnityEditor.IMGUI.Controls;
 using UnityEngine;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.InputSpriteMap
 {
     public class InputGlyphAdvancedDropDown : AdvancedDropdown
@@ -43,12 +47,15 @@ namespace BrunoMikoski.InputSpriteMap
         }
     }
 
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public class TMP_SpriteAssetCacheUtils
     {
         private static readonly Dictionary<string, TMP_SpriteAsset> SpriteAssetCache = new();
 
         private static readonly Dictionary<TMP_SpriteAsset, InputGlyphAdvancedDropDown> SpriteAssetToDropDownCache = new();
-        
+
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void SupportDomainReload()
