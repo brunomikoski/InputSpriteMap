@@ -4,6 +4,9 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Utilities;
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace BrunoMikoski.InputSpriteMap
 {
@@ -19,9 +22,12 @@ namespace BrunoMikoski.InputSpriteMap
     {
         public string Name;
         public PlatformToSprite[] PlatformToSprite;
-        
+
     }
 
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     [CreateAssetMenu(menuName = "Input Sprite Map/Sprites Map Registry", fileName = "SpritesMapRegistry", order = 0)]
     public class SpritesMapRegistry : ScriptableObject
     {
@@ -43,11 +49,11 @@ namespace BrunoMikoski.InputSpriteMap
             }
 
             return _cachedEditorSpriteMapRegistry;
-            
+
         }
-        
+
 #endif
-        
+
         [field: SerializeField]
         private bool _showLogs;
         [SerializeField]
